@@ -44,7 +44,7 @@ export default defineConfig({
     viteMockServe({
       // ↓解析根目录下的mock文件夹
       mockPath: 'mock',
-      localEnabled: true, // 开发打包开关
+      localEnabled: false, // 开发打包开关
       prodEnabled: false, // 生产打包开关
       supportTs: false, // 打开后，可以读取 ts 文件模块。 请注意，打开后将无法监视.js 文件。
       watchFiles: true // 监视文件更改
@@ -95,15 +95,10 @@ export default defineConfig({
       // string shorthand
       // with options
       '/api': {
-        target: 'http://127.0.0.1:8888',
+        target: 'http://192.168.0.104:8080',
         changeOrigin: true,
         rewrite: path => path.replace(/^\/api/, '')
       }
-    },
-    hmr: {
-      host: '0.0.0.0',
-      protocol: 'ws'
-      // clientPort: 8001
     }
   },
   resolve: {
@@ -112,7 +107,8 @@ export default defineConfig({
     }
   },
   build: {
-    target: 'es2015',
+    // es2019：axios 依赖中使用 async generator，esbuild 无法降级到 es2015
+    target: 'es2019',
     minify: 'terser',
     terserOptions: {
       compress: {

@@ -1,6 +1,6 @@
 import { Router, RouteRecordRaw } from 'vue-router'
 import { usePermissionStoreOut } from '@/store'
-import { cloneDeep } from 'lodash'
+import { cloneDeep } from 'lodash-es'
 
 export const homeRouter: RouteRecordRaw = {
   path: '/home',

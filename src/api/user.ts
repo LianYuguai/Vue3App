@@ -5,7 +5,7 @@ export function loginAPI (params: UserLoginParam) {
   return hyRequest.post<ReturnDataType<UserLoginRes>>({
     url: '/user/sign-in',
     showLoading: false,
-    params
+    data: params
   })
 }
 
