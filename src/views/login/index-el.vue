@@ -1,6 +1,6 @@
 <template>
   <div class="login-box">
-    <h1>东电电子</h1>
+    <h1>东电电子11</h1>
     <el-form ref="formRef" :model="formData" :rules="rules" class="demo-form">
       <el-form-item prop="username">
         <el-input v-model="formData.username" placeholder="请输入用户名" />

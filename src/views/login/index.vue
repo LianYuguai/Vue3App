@@ -1,6 +1,6 @@
 <template>
   <div class="login-box">
-    <h1>东电电子</h1>
+    <h1>东电电子222</h1>
     <IxForm class="demo-form" :control="formGroup">
       <IxFormItem placeholder="请输入用户名">
         <IxInput control="passport" prefix="user" />
@@ -37,6 +37,7 @@ import { loginAPI } from '@/api/user'
 import { useRouter } from 'vue-router'
 import { usePermissionStore } from '@/store'
 import { initDynamicRoutes } from '@/router/permission'
+import { isEmpty, isNumber } from 'lodash-es'
 
 const { required, minLength, maxLength } = Validators
 const router = useRouter()
@@ -66,7 +67,20 @@ const login = async () => {
   }
 }
 const onRegister = () => {
-  router.push('/register')
+  // router.push('/register')
+  console.log(isEmpty(''))
+  console.log(isEmpty('0'))
+  console.log(isEmpty(null))
+  console.log(isEmpty(undefined))
+  console.log(isEmpty(0))
+  console.log(isEmpty(1))
+  console.log('-------------')
+  console.log(isNumber(''))
+  console.log(isNumber('0'))
+  console.log(isNumber(null))
+  console.log(isNumber(undefined))
+  console.log(isNumber(0))
+  console.log(isNumber(1))
 }
 
 const passwordVisible = ref(false)
