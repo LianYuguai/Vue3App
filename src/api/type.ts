@@ -41,5 +41,7 @@ export interface ReturnDataType<T = any> {
   data: T
   code: string
   success: boolean
-	message: string
+  message: string
+  total: number
+  currentPage: number
 }
